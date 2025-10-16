@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Click Event - JavaScript</title>
+  <style>
+    /* --- CSS Styling --- */
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+      margin: 0;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    #message {
+      font-size: 22px;
+      color: #444;
+      margin-bottom: 30px;
+      transition: color 0.3s ease;
+    }
+
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 25px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      margin: 5px;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+      transform: scale(1.05);
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- --- HTML Structure --- -->
+  <h1>Event Handling Example</h1>
+  <p id="message">Please click the button below 👇</p>
+
+  <!-- Buttons -->
+  <button id="clickBtn">Click Me</button>
+  <button id="toggleBtn">Toggle Message</button>
+  <button id="alertBtn">Show Alert</button>
+
+  <!-- --- JavaScript --- -->
+  <script>
+    const clickBtn = document.getElementById("clickBtn");
+    const toggleBtn = document.getElementById("toggleBtn");
+    const alertBtn = document.getElementById("alertBtn");
+    const message = document.getElementById("message");
+
+    // Button 1: Change message
+    clickBtn.addEventListener("click", function() {
+      message.textContent = "🎉 Button clicked successfully!";
+      message.style.color = "#28a745";
+    });
+
+    // Button 2: Toggle message
+    let toggled = false;
+    toggleBtn.addEventListener("click", function() {
+      if (!toggled) {
+        message.textContent = "✅ Message is now visible!";
+        message.style.color = "#ff5722";
+      } else {
+        message.textContent = "Please click the button below 👇";
+        message.style.color = "#444";
+      }
+      toggled = !toggled;
+    });
+
+    // Button 3: Show alert
+    alertBtn.addEventListener("click", function() {
+      alert("⚡ Alert button clicked!");
+    });
+  </script>
+
+</body>
+</html>
